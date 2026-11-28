@@ -83,4 +83,6 @@ layout-top:
 layout-pex:
 	$(PYTHON) layout/sim_column_pex.py build/layout/col/v/acim_column_pex.spice
 	$(PYTHON) layout/sim_array_pex.py build/layout/array/v/acim_array_pex.spice
+layout-pvt:
+	$(PYTHON) layout/sim_pvt_pex.py --jobs 4
 layout-all: layout-cells layout-column layout-array layout-ctrl layout-top layout-pex

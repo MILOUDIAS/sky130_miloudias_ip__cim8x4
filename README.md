@@ -12,8 +12,8 @@ Complete mixed-signal SkyWater SKY130A implementation (transistor schematic, RTL
 | Analog array (`acim_array`, 8×4, 520 MIM caps) | 0 DRC / LVS clean | **204.00 × 191.50 µm** — 0 Magic DRC, 0 KLayout DRC, Netgen LVS MATCH |
 | Digital controller (`acim_ctrl`, LibreLane v3) | 0 DRC / LVS / STA clean | **230.00 × 43.00 µm** — 0 DRC, 0 LVS, 0 antenna, +295.6 ns setup, +0.113 ns hold |
 | Top-level sign-off (`gds/sky130_miloudias_ip__cim8x4.gds`) | 0 DRC / LVS MATCH | **0 Magic `drc(full)`, 0 KLayout `sky130A_mr.drc`, Netgen LVS MATCH** (36 ports) |
-| Post-layout PEX (`acim_column`, 2,624 caps) | 16/16 midpoints, 8/8 weights | **16/16 PASS, 8/8 retained** at TT 1.80 V, SS 1.62 V/−40 °C, FF 1.98 V/110 °C |
-| Post-layout PEX (`acim_array`, 9,628 caps) | 40/40 decisions, 32/32 weights | **40/40 PASS, 32/32 retained** at TT 1.80 V (**5.50 µW**, 22.0 pJ/eval) & SS 1.62 V (**4.42 µW**) |
+| Post-layout PEX (`acim_column`, 2,624 caps) | 45-corner PVT + 16-seed MC | **45/45 PVT (720/720, min 0.464 step) + 16/16 mismatch (256/256, min 0.456 step)** |
+| Post-layout PEX (`acim_array`, 9,628 caps) | 5 process corners (VEXT=3.3 V) | **5/5 corners (200/200 decisions, 160/160 weights, 5.50 µW TT, 4.41–12.01 µW PVT)** |
 | Analog idle power (FF / 1.98 V / 110 °C) | ≤ 20 µW max (2 µW typ) | **42.94 nW** (884× reduction via L=0.25 µm digital gates; 3.39 nW typ) |
 | VEXT off-state leakage (3.3 V line, 110 °C) | ≤ 1.0 nA | **0.0873 nA** worst-case (FS 1.9 V / 110 °C) |
 | Supply operating range | 1.62–1.98 V (±10%) | **100% PASS** (48/48 cold & hot boundaries, 16/16 cold 0.20-step guard) |

@@ -104,17 +104,18 @@ All 304 decisions passed on the current netlist (VEXT path in place, shared line
 | Digital controller (`acim_ctrl`) | **230.00 × 43.00** | **0** | **0** | **MATCH** | 895 stdcells, 0 antenna, +295.6 ns setup, +0.113 ns hold |
 | **Top macro (`sky130_miloudias_ip__cim8x4`)** | **230.00 × 239.10** | **0** | **0** | **MATCH** | Within 240 × 240 µm ceiling; LEF (`lef/sky130_miloudias_ip__cim8x4.lef`) exports all 36 pins |
 
-### Post-layout PEX verification (`layout/sim_column_pex.py`, `layout/sim_array_pex.py`)
+### Post-layout PEX PVT & local-mismatch verification ([sim_pvt_pex.py](file:///home/miloudias/Base/Projects/sky130_miloudias_ip__cim8x4/layout/sim_pvt_pex.py))
 
-Extracted with Magic 8.3.685 (`ext2spice default; ext2spice format ngspice; ext2spice cthresh 0` in a clean isolated session) and simulated with ngspice-47:
+Extracted with Magic 8.3.685 (`ext2spice default; ext2spice format ngspice; ext2spice cthresh 0` in a clean isolated session) and simulated with ngspice-47 across all 5 process corners (`tt`, `ss`, `ff`, `sf`, `fs`), ±10% supply (`1.62 / 1.80 / 1.98 V`), and `−40 / 25 / 110 °C` (`0.5 MHz` at `110 °C`, `1.0 MHz` otherwise):
 
-| Extracted Netlist | Parasitic Caps | Corner / Supply / Temp / Clock | Decisions | Weights Retained | Active Burst Power |
+| Suite / Extracted Netlist | Parasitic Caps | Coverage | Decisions | Weights Retained | Worst Margin / Power |
 | --- | ---: | --- | --- | --- | --- |
-| `acim_column_pex.spice` | 2,624 | TT / 1.80 V / 25 °C / 1.0 MHz | **16 / 16 midpoints PASS** | **8 / 8** | — |
-| `acim_column_pex.spice` | 2,624 | SS / 1.62 V / −40 °C / 1.0 MHz | **16 / 16 midpoints PASS** | **8 / 8** | — |
-| `acim_column_pex.spice` | 2,624 | FF / 1.98 V / 110 °C / 0.5 MHz | **16 / 16 midpoints PASS** | **8 / 8** | — |
-| `acim_array_pex.spice` | 9,628 | TT / 1.80 V / 25 °C / 1.0 MHz | **40 / 40 (4-col) PASS** | **32 / 32** | **5.50 µW (22.0 pJ/eval)** |
-| `acim_array_pex.spice` | 9,628 | SS / 1.62 V / −40 °C / 1.0 MHz | **40 / 40 (4-col) PASS** | **32 / 32** | **4.42 µW (17.7 pJ/eval)** |
+| **Pre-layout 61-run PVT + mismatch** (`tests/sweep.py`) | schematic | 45-corner PVT (`1.62–1.98 V`) + boundaries + 8 seeds | **100% PASS (61/61 runs)** | **100%** | Worst grid `0.5091 step`, mismatch `0.4459 step` |
+| **Column PEX 45-corner PVT grid** (`acim_column_pex.spice`) | 2,624 | `{tt,ss,ff,sf,fs} × {1.62,1.80,1.98 V} × {−40,25,110 °C}` | **720 / 720 midpoints PASS (45/45)** | **360 / 360** | Worst **`0.4642 step`** (`47.1 mV` min at 1.62 V) |
+| **Column PEX 16-seed local mismatch** (`acim_column_pex.spice`) | 2,624 | Seeds `101–108` at TT 1.80 V/25 °C & SS 1.62 V/−40 °C | **256 / 256 midpoints PASS (16/16)** | **128 / 128** | Worst **`0.4560 step`** (`46.4 mV` at SS 1.62 V) |
+| **8×4 Array PEX 5-corner PVT** (`acim_array_pex.spice`, VEXT=3.3 V) | 9,628 | TT 1.80V/25°C, SS 1.62V/−40°C, FF 1.98V/110°C, SF 1.62V/−40°C, FS 1.98V/110°C | **200 / 200 (4-col) PASS (5/5)** | **160 / 160** | **`5.50 µW`** TT (`4.41–12.01 µW` across all 5 corners) |
+
+Full per-corner tables: [Column PEX PVT & mismatch CSV](pex_pvt_column.csv) · [8×4 Array PEX PVT CSV](pex_pvt_array.csv).
 
 ## Reproduction
 

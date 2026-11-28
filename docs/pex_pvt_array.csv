@@ -1,0 +1,6 @@
+tag,corner,vdd,temp,freq_mhz,passed,total,weights_ok,p_burst_uw,e_eval_pj,ok
+arr_tt_nom,tt,1.8,25.0,1.0,40,40,32,5.498,21.99,True
+arr_ss_cold,ss,1.62,-40.0,1.0,40,40,32,4.418,17.67,True
+arr_ff_hot,ff,1.98,110.0,0.5,40,40,32,7.069,56.55,True
+arr_sf_cold,sf,1.62,-40.0,1.0,40,40,32,4.408,17.63,True
+arr_fs_hot,fs,1.98,110.0,0.5,40,40,32,12.007,96.06,True

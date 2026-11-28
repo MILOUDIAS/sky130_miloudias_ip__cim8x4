@@ -11,13 +11,13 @@ def suites():
     tests = [
         ("full_tt", "tt", 1.8, 25, 1, 4, "directed", None),
         ("boundary_tt", "tt", 1.8, 25, 1, 1, "boundaries", None),
-        ("slowdirect", "ss", 1.65, -40, 0.5, 1, "directed", None),
-        ("hotdirect", "ff", 1.9, 110, 0.5, 1, "directed", None),
-        ("boundary_cold", "ss", 1.65, -40, 1, 1, "boundaries", None),
-        ("boundary_hot", "ff", 1.9, 110, 0.5, 1, "boundaries", None),
+        ("slowdirect", "ss", 1.62, -40, 0.5, 1, "directed", None),
+        ("hotdirect", "ff", 1.98, 110, 0.5, 1, "directed", None),
+        ("boundary_cold", "ss", 1.62, -40, 1, 1, "boundaries", None),
+        ("boundary_hot", "ff", 1.98, 110, 0.5, 1, "boundaries", None),
         ("rotated", "tt", 1.8, 25, 1, 1, "rotated", None),
     ]
-    for c,v,t in itertools.product(("tt","ss","ff","sf","fs"),(1.65,1.8,1.9),(-40,25,110)):
+    for c,v,t in itertools.product(("tt","ss","ff","sf","fs"),(1.62,1.8,1.98),(-40,25,110)):
         tests.append((f"grid_{c}_{v}_{t}",c,v,t,1,1,"quick",None))
     for seed in range(101,109):
         tests.append((f"mismatch_{seed}","tt",1.8,25,1,1,"directed",seed))
