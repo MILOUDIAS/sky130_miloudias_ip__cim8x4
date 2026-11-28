@@ -13,9 +13,9 @@ def main(out):
     pr = s.mos("Mpr", "pfet_01v8", 560, 0, 1, 0.3, flip=1)
     nl = s.mos("Mnl", "nfet_01v8", 300, 120, 1, 0.15)
     nr = s.mos("Mnr", "nfet_01v8", 560, 120, 1, 0.15, flip=1)
-    il = s.mos("Mis", "nfet_01v8_lvt", 300, 240, 4, 0.35)
-    ir = s.mos("Mir", "nfet_01v8_lvt", 560, 240, 4, 0.35, flip=1)
-    tl = s.mos("Mtail", "nfet_01v8", 410, 350, 1, 0.4)
+    il = s.mos("Mis", "nfet_01v8_lvt", 300, 240, 6, 0.35)
+    ir = s.mos("Mir", "nfet_01v8_lvt", 560, 240, 6, 0.35, flip=1)
+    tl = s.mos("Mtail", "nfet_01v8_lvt", 410, 350, 2, 0.35)
 
     # vp rail over the latch PMOS sources.
     s.wire(pl["S"], (320, -60)); s.wire(pr["S"], (540, -60)); s.wire((320, -60), (540, -60))

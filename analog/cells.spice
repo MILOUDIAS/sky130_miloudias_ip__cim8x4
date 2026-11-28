@@ -1,8 +1,9 @@
 * SPDX-License-Identifier: Apache-2.0
 * SKY130 schematic primitives; model dimensions are in micrometres.
+* Digital inverters and AND2 use L=0.25 um (sub-ns at 1 MHz, >1000x lower FF/110C idle leakage than L=0.15).
 .subckt inv a y vp vn
-Xn y a vn vn sky130_fd_pr__nfet_01v8 w=1 l=0.15 ad=0.29 as=0.29 pd=2.58 ps=2.58
-Xp y a vp vp sky130_fd_pr__pfet_01v8 w=2 l=0.15 ad=0.58 as=0.58 pd=4.58 ps=4.58
+Xn y a vn vn sky130_fd_pr__nfet_01v8 w=1 l=0.25 ad=0.29 as=0.29 pd=2.58 ps=2.58
+Xp y a vp vp sky130_fd_pr__pfet_01v8 w=2 l=0.25 ad=0.58 as=0.58 pd=4.58 ps=4.58
 .ends
 
 .subckt tg a b en enb vp vn
@@ -17,10 +18,10 @@ Xp a enb b vp sky130_fd_pr__pfet_01v8_lvt w=1 l=0.5 ad=0.29 as=0.29 pd=2.58 ps=2
 .ends
 
 .subckt and2 a b y vp vn
-Xna n a mid vn sky130_fd_pr__nfet_01v8 w=1 l=0.15 ad=0.29 as=0.29 pd=2.58 ps=2.58
-Xnb mid b vn vn sky130_fd_pr__nfet_01v8 w=1 l=0.15 ad=0.29 as=0.29 pd=2.58 ps=2.58
-Xpa n a vp vp sky130_fd_pr__pfet_01v8 w=2 l=0.15 ad=0.58 as=0.58 pd=4.58 ps=4.58
-Xpb n b vp vp sky130_fd_pr__pfet_01v8 w=2 l=0.15 ad=0.58 as=0.58 pd=4.58 ps=4.58
+Xna n a mid vn sky130_fd_pr__nfet_01v8 w=1 l=0.25 ad=0.29 as=0.29 pd=2.58 ps=2.58
+Xnb mid b vn vn sky130_fd_pr__nfet_01v8 w=1 l=0.25 ad=0.29 as=0.29 pd=2.58 ps=2.58
+Xpa n a vp vp sky130_fd_pr__pfet_01v8 w=2 l=0.25 ad=0.58 as=0.58 pd=4.58 ps=4.58
+Xpb n b vp vp sky130_fd_pr__pfet_01v8 w=2 l=0.25 ad=0.58 as=0.58 pd=4.58 ps=4.58
 Xout n y vp vn inv
 .ends
 
@@ -43,10 +44,12 @@ Xcap plate vn sky130_fd_pr__cap_mim_m3_1 w=5 l=5 m={size} mf={size}
 .ends
 
 * Dynamic differential comparator; left output discharges for sig > ref.
+* LVT tail (W=2, L=0.35) and wider LVT input pair (W=6, L=0.35) extend the cold-corner
+* common-mode floor down to k=0 at SS/1.62V/-40C and reduce Pelgrom input-referred offset.
 .subckt compare sig ref ev decision vp vn
-Xtail tail ev vn vn sky130_fd_pr__nfet_01v8 w=1 l=0.4 ad=0.29 as=0.29 pd=2.58 ps=2.58
-Xis ml sig tail vn sky130_fd_pr__nfet_01v8_lvt w=4 l=0.35 ad=1.16 as=1.16 pd=8.58 ps=8.58
-Xir mr ref tail vn sky130_fd_pr__nfet_01v8_lvt w=4 l=0.35 ad=1.16 as=1.16 pd=8.58 ps=8.58
+Xtail tail ev vn vn sky130_fd_pr__nfet_01v8_lvt w=2 l=0.35 ad=0.58 as=0.58 pd=4.58 ps=4.58
+Xis ml sig tail vn sky130_fd_pr__nfet_01v8_lvt w=6 l=0.35 ad=1.74 as=1.74 pd=12.58 ps=12.58
+Xir mr ref tail vn sky130_fd_pr__nfet_01v8_lvt w=6 l=0.35 ad=1.74 as=1.74 pd=12.58 ps=12.58
 Xnl ol oright ml vn sky130_fd_pr__nfet_01v8 w=1 l=0.15 ad=0.29 as=0.29 pd=2.58 ps=2.58
 Xnr oright ol mr vn sky130_fd_pr__nfet_01v8 w=1 l=0.15 ad=0.29 as=0.29 pd=2.58 ps=2.58
 Xpl ol oright vp vp sky130_fd_pr__pfet_01v8 w=1 l=0.3 ad=0.29 as=0.29 pd=2.58 ps=2.58
@@ -79,9 +82,10 @@ Xp2 y yb vpa vpa sky130_fd_pr__pfet_g5v0d10v5 w=0.42 l=1 ad=0.1218 as=0.1218 pd=
 .subckt vext_in pad core en enb vpa vp vn
 Xn pad en mid vn sky130_fd_pr__nfet_g5v0d10v5 w=10 l=0.5 ad=2.9 as=2.9 pd=20.58 ps=20.58
 Xp pad enb mid vpa sky130_fd_pr__pfet_g5v0d10v5 w=10 l=0.5 ad=2.9 as=2.9 pd=20.58 ps=20.58
-Xr mid core vn sky130_fd_pr__res_high_po_0p35 l=1
-Dclamp_n vn core sky130_fd_pr__diode_pw2nd_05v5 area=4e12 pj=8e6
-Dclamp_p core vp sky130_fd_pr__diode_pd2nw_05v5 area=4e12 pj=8e6
+Xr mid core vn sky130_fd_pr__res_high_po_1p41 l=4
+* 2 um x 2 um clamp diodes (area=4 um^2, perim=8 um) via PDK subcircuits for ngspice/LVS parity.
+Xclamp_n vn core sky130_fd_pr__diode_pw2nd_05v5 area=4 perim=8
+Xclamp_p core vp sky130_fd_pr__diode_pd2nw_05v5 area=4 perim=8
 .ends
 
 * Per-column VEXT switch: a 5 V-oxide NMOS whose gate swings to VDDA (3.3 V). With 1.5 V or more

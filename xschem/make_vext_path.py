@@ -42,17 +42,17 @@ def main(out):
     x, y = 1200, 100
     tgate(s, "pad", x, y, "vext", None, "vsel_h", "vsel_hb", model_n="nfet_g5v0d10v5", model_p="pfet_g5v0d10v5",
           wn=10, wp=10, l=0.5, vp="vpa")
-    r = s.res("Rser", x + 120, y + 160, 1)
+    r = s.res("Rser", x + 120, y + 160, 4)
     s.wire((x + 120, y + 60), r["P"])
     s.stub(r["B"], "vn", "left", 40)
     core_y = y + 270
     s.wire(r["M"], (x + 120, core_y), (x + 260, core_y), (x + 380, core_y), (x + 640, core_y))
-    dp = s.diode("Dclamp_p", x + 260, core_y - 30, "diode_pd2nw_05v5", "4e12", "8e6")   # anode core, cathode vp
-    dn = s.diode("Dclamp_n", x + 380, core_y + 30, "diode_pw2nd_05v5", "4e12", "8e6")   # anode vn, cathode core
+    dp = s.diode("Dclamp_p", x + 260, core_y - 30, "diode_pd2nw_05v5", "4", "8")   # anode core, cathode vp
+    dn = s.diode("Dclamp_n", x + 380, core_y + 30, "diode_pw2nd_05v5", "4", "8")   # anode vn, cathode core
     s.stub(dp["d1"], "vp", "up"); s.stub(dn["d0"], "vn", "down")
     s.lab((x + 120, core_y - 40), "vxi", "left")
     s.text("pad switch: 5 V TG, on while vsel = 1", x - 70, y - 190, 0.3)
-    s.text("series R (res_high_po_0p35)", x + 160, y + 120, 0.3)
+    s.text("series R (res_high_po_1p41, L=4)", x + 160, y + 120, 0.3)
     s.text("clamps to vp / vn", x + 230, core_y + 120, 0.3)
 
     # Per-column switch onto the replica reference bus, and its dummy on the sum bus.

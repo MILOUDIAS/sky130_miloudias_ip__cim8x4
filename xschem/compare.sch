@@ -15,9 +15,9 @@ C {sky130_fd_pr/pfet_01v8.sym} 300 0 0 0 {name=Mpl L=0.3 W=1 nf=1 mult=1 model=p
 C {sky130_fd_pr/pfet_01v8.sym} 560 0 0 1 {name=Mpr L=0.3 W=1 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 C {sky130_fd_pr/nfet_01v8.sym} 300 120 0 0 {name=Mnl L=0.15 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 C {sky130_fd_pr/nfet_01v8.sym} 560 120 0 1 {name=Mnr L=0.15 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
-C {sky130_fd_pr/nfet_01v8_lvt.sym} 300 240 0 0 {name=Mis L=0.35 W=4 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
-C {sky130_fd_pr/nfet_01v8_lvt.sym} 560 240 0 1 {name=Mir L=0.35 W=4 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
-C {sky130_fd_pr/nfet_01v8.sym} 410 350 0 0 {name=Mtail L=0.4 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/nfet_01v8_lvt.sym} 300 240 0 0 {name=Mis L=0.35 W=6 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/nfet_01v8_lvt.sym} 560 240 0 1 {name=Mir L=0.35 W=6 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/nfet_01v8_lvt.sym} 410 350 0 0 {name=Mtail L=0.35 W=2 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 N 320 -30 320 -60 {}
 N 540 -30 540 -60 {}
 N 320 -60 540 -60 {}
@@ -114,8 +114,8 @@ N 740 450 740 470 {}
 C {devices/lab_pin.sym} 740 470 3 0 {name=l42 sig_type=std_logic lab=vn}
 T {MIM load on ol} 60 500 0 0 0.3 0.3 {}
 T {MIM load on oright} 680 500 0 0 0.3 0.3 {}
-C {sky130_fd_pr/pfet_01v8.sym} 1120 0 0 0 {name=Mbufp L=0.15 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
-C {sky130_fd_pr/nfet_01v8.sym} 1120 120 0 0 {name=Mbufn L=0.15 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/pfet_01v8.sym} 1120 0 0 0 {name=Mbufp L=0.25 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/nfet_01v8.sym} 1120 120 0 0 {name=Mbufn L=0.25 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 N 1140 30 1140 90 {}
 N 1100 0 1080 0 {}
 N 1080 0 1080 120 {}
@@ -132,8 +132,8 @@ N 1140 0 1200 0 {}
 C {devices/lab_pin.sym} 1200 0 0 1 {name=l47 sig_type=std_logic lab=vp}
 N 1140 120 1200 120 {}
 C {devices/lab_pin.sym} 1200 120 0 1 {name=l48 sig_type=std_logic lab=vn}
-C {sky130_fd_pr/pfet_01v8.sym} 1120 360 0 0 {name=Mdmyp L=0.15 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
-C {sky130_fd_pr/nfet_01v8.sym} 1120 480 0 0 {name=Mdmyn L=0.15 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/pfet_01v8.sym} 1120 360 0 0 {name=Mdmyp L=0.25 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/nfet_01v8.sym} 1120 480 0 0 {name=Mdmyn L=0.25 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 N 1140 390 1140 450 {}
 N 1100 360 1080 360 {}
 N 1080 360 1080 480 {}

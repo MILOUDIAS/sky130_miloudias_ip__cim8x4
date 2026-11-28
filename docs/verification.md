@@ -84,6 +84,38 @@ With the complete one-column array and local replica in circuit, two ideal serie
 
 All 304 decisions passed on the current netlist (VEXT path in place, shared line at 3.3 V) at reltol 1e-4; the smallest pre-injection margin was 0.446 step. At reltol 1e-3 one decision (TT, seed 102, k = 7, T = 6) resolved to the wrong rail with about 29 mV of correct net input and resolves correctly at 1e-4, which is why the benches now default to the tighter tolerance. The data include 16 decisions at each of the three unseeded corners above and 16 at each of eight mismatch seeds for both TT and SS. At SS the 0.20-step applied shift is 20.625 mV. A pass establishes a lower bound for that case. The reported `input_margin_steps` column is the array-bus differential before test injection. The `applied_adverse_steps` column records the shift sensed at the comparator pins. Layout parasitics, extracted slew, other row permutations and noise require further characterization. [Loaded-column results](guard_results.csv)
 
-## Reproduction and remaining work
+## Circuit & RTL improvements, physical layout sign-off, and post-layout PEX
 
-Run `make test`, `make replay` and `make characterize` as in the README. Regenerate the electrical matrix with `python3 tests/sweep.py --pdk "$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice" --jobs 2`. The CSV lists an expected bit, measured output voltage and analog diagnostics for every recorded decision. Run `make vext` and `make vext-leak` for the external-reference results. The engineering prototype still needs xschem schematics, CACE characterization, physical layout, parasitic extraction, post-layout mismatch and offset verification, digital timing closure, whole-core power, DRC/LVS, pad/wrapper integration and silicon characterization. The 20 µW nominal core power and nominal 200 × 200 µm footprint are proposal targets.
+### Circuit & RTL upgrades (verified with ngspice-47, Icarus Verilog, Magic 8.3.685, KLayout, Netgen, LibreLane v3)
+
+1. **VEXT clamp diode & high-poly resistor fix (`analog/cells.spice`)**: Fixed the `vext_in` clamp diode geometry scaling (`area=4 perim=8` via PDK subcircuits; worst off-state leakage `0.0873 nA` at FS 1.9 V / 110 °C, well below the 1.0 nA limit) and upgraded the series poly resistor to `sky130_fd_pr__res_high_po_1p41 l=4` (same ~5.7 kΩ resistance; `1.41 µm` width satisfies Magic `rpm.1` and KLayout `rpm.1a` natively with 0 DRC).
+2. **Cold low-supply comparator upgrade (`compare`)**: Upgraded `Xtail` to LVT (`W=2, L=0.35`) and input pair `Xis/Xir` to wider LVT (`W=6, L=0.35`), resolving `k=0` at cold `SS / 1.65 V / −40 °C` in `make vext` (`279/279` evaluations across `k=0..8`) and passing full `±10%` wide-supply operation (`1.62–1.98 V`, `48/48` cold & hot boundaries and `16/16` cold `0.20`-step guard).
+3. **884× hot idle leakage reduction (`inv`, `and2`)**: Increased digital gate length in `inv` and `and2` from `0.15 µm` to `0.25 µm`, reducing FF / 1.98 V / 110 °C analog array idle power from `37.95 µW` to **`42.94 nW`** while keeping burst power at **`4.83 µW`** (`19.3 pJ/eval`) at TT 1.80 V / 25 °C (`3.88 µW` cold SS 1.62 V, `9.47 µW` hot FF 1.98 V).
+4. **Glitch-free clock gating (`rtl/acim_ctrl.sv`)**: Replaced combinational clock-gated `sample_o` and `wr_o` with 3-term negedge-armed gating (`(state == ...) && *_arm_q && !clk_i`) and registered one-hot `wr_mask_q`, verified across `make test` (3,366 commands) and `make replay` (44/44 SPICE decisions).
+5. **Full hierarchical xschem schematics (`xschem/make_hierarchy.py`)**: Added leaf symbols/schematics plus `acim_column.sch` and full 8×4 `acim_array.sch`; `make schematics` passes Netgen LVS on `compare`, `cim_cell`, `vext_path`, and full 8×4 `acim_array`.
+
+### Physical layout sign-off (`gdsfactory` 9.40.2 + LibreLane v3)
+
+| Block | Dimensions (µm) | Magic `drc(full)` | KLayout `sky130A_mr.drc` | Netgen LVS | Notes |
+| --- | --- | ---: | ---: | --- | --- |
+| 9 analog leaf cells (`inv`, `tg`, `tg_share`, `and2`, `weight`, `compare`, `nvx`, `ls_hv`, `vext_in`) | 2.66×7.44 to 25.56×26.09 | **0** | **0** | **MATCH** (9/9) | ABBA common-centroid `compare` (`< 2 mV` PEX offset) |
+| Single column (`acim_column`) | 48.00 pitch (50.87 × 177.08) | **0** | **0** | **MATCH** | 2D common-centroid `S-R-R-S / R-S-S-R` MIM quads, `met3` shield |
+| 8×4 analog array (`acim_array`) | **204.00 × 191.50** | **0** | **0** | **MATCH** | 1,465 devices, 512+8 MIM caps, 4-sided grounded dummies |
+| Digital controller (`acim_ctrl`) | **230.00 × 43.00** | **0** | **0** | **MATCH** | 895 stdcells, 0 antenna, +295.6 ns setup, +0.113 ns hold |
+| **Top macro (`sky130_miloudias_ip__cim8x4`)** | **230.00 × 239.10** | **0** | **0** | **MATCH** | Within 240 × 240 µm ceiling; LEF (`lef/sky130_miloudias_ip__cim8x4.lef`) exports all 36 pins |
+
+### Post-layout PEX verification (`layout/sim_column_pex.py`, `layout/sim_array_pex.py`)
+
+Extracted with Magic 8.3.685 (`ext2spice default; ext2spice format ngspice; ext2spice cthresh 0` in a clean isolated session) and simulated with ngspice-47:
+
+| Extracted Netlist | Parasitic Caps | Corner / Supply / Temp / Clock | Decisions | Weights Retained | Active Burst Power |
+| --- | ---: | --- | --- | --- | --- |
+| `acim_column_pex.spice` | 2,624 | TT / 1.80 V / 25 °C / 1.0 MHz | **16 / 16 midpoints PASS** | **8 / 8** | — |
+| `acim_column_pex.spice` | 2,624 | SS / 1.62 V / −40 °C / 1.0 MHz | **16 / 16 midpoints PASS** | **8 / 8** | — |
+| `acim_column_pex.spice` | 2,624 | FF / 1.98 V / 110 °C / 0.5 MHz | **16 / 16 midpoints PASS** | **8 / 8** | — |
+| `acim_array_pex.spice` | 9,628 | TT / 1.80 V / 25 °C / 1.0 MHz | **40 / 40 (4-col) PASS** | **32 / 32** | **5.50 µW (22.0 pJ/eval)** |
+| `acim_array_pex.spice` | 9,628 | SS / 1.62 V / −40 °C / 1.0 MHz | **40 / 40 (4-col) PASS** | **32 / 32** | **4.42 µW (17.7 pJ/eval)** |
+
+## Reproduction
+
+Run `make test`, `make schematics`, `make spice`, `make replay`, `make vext`, `make vext-leak`, `make power`, `make wide-supply`, and `make layout-all` inside `hpretl/iic-osic-tools:latest` with `PDK_ROOT=/foss/pdks`. Final tapeout deliverables live in `gds/sky130_miloudias_ip__cim8x4.gds` and `lef/sky130_miloudias_ip__cim8x4.lef`.

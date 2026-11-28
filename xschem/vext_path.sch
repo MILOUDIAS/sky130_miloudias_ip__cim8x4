@@ -13,8 +13,8 @@ C {devices/iopin.sym} -320 120 0 0 {name=p5 lab=sum}
 C {devices/iopin.sym} -320 160 0 0 {name=p6 lab=vpa}
 C {devices/iopin.sym} -320 200 0 0 {name=p7 lab=vp}
 C {devices/iopin.sym} -320 240 0 0 {name=p8 lab=vn}
-C {sky130_fd_pr/pfet_01v8.sym} 100 110 0 0 {name=Mls1ip L=0.15 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
-C {sky130_fd_pr/nfet_01v8.sym} 100 230 0 0 {name=Mls1in L=0.15 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/pfet_01v8.sym} 100 110 0 0 {name=Mls1ip L=0.25 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/nfet_01v8.sym} 100 230 0 0 {name=Mls1in L=0.25 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 N 120 140 120 200 {}
 N 80 110 60 110 {}
 N 60 110 60 230 {}
@@ -67,8 +67,8 @@ N 440 240 500 240 {}
 C {devices/lab_pin.sym} 500 240 0 1 {name=l23 sig_type=std_logic lab=vn}
 N 700 240 640 240 {}
 C {devices/lab_pin.sym} 640 240 0 0 {name=l24 sig_type=std_logic lab=vn}
-C {sky130_fd_pr/pfet_01v8.sym} 100 570 0 0 {name=Mls2ip L=0.15 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
-C {sky130_fd_pr/nfet_01v8.sym} 100 690 0 0 {name=Mls2in L=0.15 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/pfet_01v8.sym} 100 570 0 0 {name=Mls2ip L=0.25 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
+C {sky130_fd_pr/nfet_01v8.sym} 100 690 0 0 {name=Mls2in L=0.25 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 N 120 600 120 660 {}
 N 80 570 60 570 {}
 N 60 570 60 690 {}
@@ -141,7 +141,7 @@ N 1180 100 1120 100 {}
 C {devices/lab_pin.sym} 1120 100 0 0 {name=l44 sig_type=std_logic lab=vn}
 N 1460 100 1520 100 {}
 C {devices/lab_pin.sym} 1520 100 0 1 {name=l45 sig_type=std_logic lab=vpa}
-C {sky130_fd_pr/res_high_po_0p35.sym} 1320 260 0 0 {name=Rser W=0.35 L=1 model=res_high_po_0p35 spiceprefix=X mult=1}
+C {sky130_fd_pr/res_high_po_1p41.sym} 1320 260 0 0 {name=Rser W=1.41 L=4 model=res_high_po_1p41 spiceprefix=X mult=1}
 N 1320 160 1320 230 {}
 N 1300 260 1260 260 {}
 C {devices/lab_pin.sym} 1260 260 0 0 {name=l46 sig_type=std_logic lab=vn}
@@ -149,15 +149,15 @@ N 1320 290 1320 370 {}
 N 1320 370 1460 370 {}
 N 1460 370 1580 370 {}
 N 1580 370 1840 370 {}
-C {sky130_fd_pr/diode.sym} 1460 340 0 0 {name=Dclamp_p model=diode_pd2nw_05v5 area="4e12 pj=8e6"}
-C {sky130_fd_pr/diode.sym} 1580 400 0 0 {name=Dclamp_n model=diode_pw2nd_05v5 area="4e12 pj=8e6"}
+C {sky130_fd_pr/diode.sym} 1460 340 0 0 {name=Dclamp_p model=diode_pd2nw_05v5 area=4 perim=8 spiceprefix=X}
+C {sky130_fd_pr/diode.sym} 1580 400 0 0 {name=Dclamp_n model=diode_pw2nd_05v5 area=4 perim=8 spiceprefix=X}
 N 1460 310 1460 290 {}
 C {devices/lab_pin.sym} 1460 290 1 0 {name=l47 sig_type=std_logic lab=vp}
 N 1580 430 1580 450 {}
 C {devices/lab_pin.sym} 1580 450 3 0 {name=l48 sig_type=std_logic lab=vn}
 C {devices/lab_pin.sym} 1320 330 0 0 {name=l49 sig_type=std_logic lab=vxi}
 T {pad switch: 5 V TG, on while vsel = 1} 1130 -90 0 0 0.3 0.3 {}
-T {series R (res_high_po_0p35)} 1360 220 0 0 0.3 0.3 {}
+T {series R (res_high_po_1p41, L=4)} 1360 220 0 0 0.3 0.3 {}
 T {clamps to vp / vn} 1430 490 0 0 0.3 0.3 {}
 C {sky130_fd_pr/nfet_g5v0d10v5.sym} 1820 400 0 0 {name=Mvx_ref L=0.5 W=4 nf=1 mult=1 model=nfet_g5v0d10v5 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" as="'int((nf+2)/2) * W/nf * 0.29'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd=0 nrs=0 sa=0 sb=0 sd=0}
 N 1800 400 1760 400 {}

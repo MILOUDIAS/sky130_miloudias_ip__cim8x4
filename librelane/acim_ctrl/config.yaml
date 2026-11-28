@@ -1,0 +1,38 @@
+# LibreLane v3 configuration for hardening the digital controller `acim_ctrl`
+# Target footprint: 230 x 43 um (integrates cleanly above 204 x 191.5 um acim_array inside 240 x 240 um!)
+# SPDX-License-Identifier: Apache-2.0
+
+DESIGN_NAME: acim_ctrl
+VERILOG_FILES:
+  - dir::../../rtl/acim_ctrl.sv
+
+CLOCK_PORT: clk_i
+CLOCK_PERIOD: 1000.0
+
+# Floorplan aligned to SKY130 hd 0.46 x 2.72 um site grid (14 stdcell rows = 38.08 um core height, 8,583 um^2)
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 230.0, 43.0]
+CORE_AREA: [2.30, 2.72, 227.70, 40.80]
+IO_PIN_ORDER_CFG: dir::pin_order.cfg
+
+# Allow met5 horizontal routing (acim_array uses met1-met4 only, so met5 is 100% free!)
+PL_TARGET_DENSITY_PCT: 65
+PL_ROUTABILITY_DRIVEN: true
+GPL_CELL_PADDING: 1
+DPL_CELL_PADDING: 0
+RT_MAX_LAYER: met5
+GRT_ADJUSTMENT: 0.15
+
+# PDN: clean vertical met4 straps at 70 um pitch (minimal routing blockage, <5 uW block)
+PDN_MULTILAYER: false
+PDN_VPITCH: 70.0
+PDN_VOFFSET: 20.0
+PDN_CORE_RING: false
+
+# Sign-off checks
+RUN_LVS: true
+RUN_MAGIC_DRC: true
+RUN_KLAYOUT_DRC: true
+RUN_ANTENNA_REPAIR: true
+ERROR_ON_MAGIC_DRC: false
+ERROR_ON_KLAYOUT_DRC: false

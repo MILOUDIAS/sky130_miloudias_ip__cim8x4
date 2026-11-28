@@ -10,10 +10,10 @@ from sch import Sch, inverter, tgate, ports
 
 def nand(s, x, y, a, b, out_end):
     """NAND2 of cells.spice `and2`: parallel PMOS, series NMOS. Output rail at y+60, extended to out_end."""
-    pa = s.mos("Mnd_pa", "pfet_01v8", x, y, 2, 0.15)
-    pb = s.mos("Mnd_pb", "pfet_01v8", x + 240, y, 2, 0.15)
-    na = s.mos("Mnd_na", "nfet_01v8", x + 120, y + 150, 1, 0.15)
-    nb = s.mos("Mnd_nb", "nfet_01v8", x + 120, y + 260, 1, 0.15)
+    pa = s.mos("Mnd_pa", "pfet_01v8", x, y, 2, 0.25)
+    pb = s.mos("Mnd_pb", "pfet_01v8", x + 240, y, 2, 0.25)
+    na = s.mos("Mnd_na", "nfet_01v8", x + 120, y + 150, 1, 0.25)
+    nb = s.mos("Mnd_nb", "nfet_01v8", x + 120, y + 260, 1, 0.25)
     s.wire(pa["S"], (x + 20, y - 60), (x + 260, y - 60), pb["S"]); s.stub((x + 140, y - 60), "vp", "up")
     s.wire(pa["D"], (x + 20, y + 60), (x + 140, y + 60)); s.wire((x + 140, y + 60), (x + 260, y + 60), pb["D"])
     s.wire((x + 260, y + 60), out_end)

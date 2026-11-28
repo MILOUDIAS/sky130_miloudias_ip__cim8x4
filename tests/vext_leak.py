@@ -20,6 +20,9 @@ def network(pad_v, sel, gate, ref_v):
 def simulate(pdk, simulator, work, corner, vdd, temp):
     work = work.resolve()
     work.mkdir(parents=True, exist_ok=True)
+    spinit = pdk.parent / "spinit"
+    if spinit.is_file():
+        (work / ".spiceinit").write_text(spinit.read_text())
     results = {}
     # Off: 3.3 V on the shared line, switches open, buses at mid-rail.
     # On: buses at 0.9 V, line 10 mV above, so R = 10 mV / I.

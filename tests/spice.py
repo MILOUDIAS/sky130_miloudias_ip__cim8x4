@@ -203,9 +203,14 @@ def run(args):
     simulator = shutil.which(args.ngspice)
     if not simulator:
         raise SystemExit("Set --ngspice to the ngspice executable.")
+    spinit = args.pdk.resolve().parent / "spinit"
+    ng_cmd = [str(Path(simulator).resolve()), "-b", str(work / "bench.sp")]
+    if spinit.is_file():
+        (work / ".spiceinit").write_text(spinit.read_text())
+    else:
+        ng_cmd.insert(1, "-n")
     with (work / "ngspice.log").open("w") as log:
-        subprocess.run([str(Path(simulator).resolve()), "-n", "-b", str(work/"bench.sp")],
-                       stdout=log, stderr=subprocess.STDOUT, cwd=work, check=True)
+        subprocess.run(ng_cmd, stdout=log, stderr=subprocess.STDOUT, cwd=work, check=True)
     log = (work / "ngspice.log").read_text(errors="replace")
     vals = {name: float(val) for name,val in re.findall(r"^([a-z]+_\d+(?:_\d+)?)\s*=\s*([-+.\deE]+)", log, re.M)}
     if not vals:

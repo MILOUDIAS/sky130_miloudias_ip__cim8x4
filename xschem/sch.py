@@ -68,13 +68,13 @@ class Sch:
         self.inst(f"{PDK}/cap_mim_m3_1.sym", x, y, f"name={name} model=cap_mim_m3_1 W={W} L={L} MF={MF} spiceprefix=X")
         return dict(top=(x, y - 30), bot=(x, y + 30))
 
-    def res(self, name, x, y, L):
-        self.inst(f"{PDK}/res_high_po_0p35.sym", x, y, f"name={name} W=0.35 L={L} model=res_high_po_0p35 spiceprefix=X mult=1")
+    def res(self, name, x, y, L, W=1.41, model="res_high_po_1p41"):
+        self.inst(f"{PDK}/{model}.sym", x, y, f"name={name} W={W} L={L} model={model} spiceprefix=X mult=1")
         return dict(P=(x, y - 30), M=(x, y + 30), B=(x - 20, y))
 
-    def diode(self, name, x, y, model, area, pj, flip_vertical=False):
+    def diode(self, name, x, y, model, area, perim, flip_vertical=False):
         rot = 2 if flip_vertical else 0
-        self.inst(f"{PDK}/diode.sym", x, y, f"name={name} model={model} area=\"{area} pj={pj}\"", rot, 0)
+        self.inst(f"{PDK}/diode.sym", x, y, f"name={name} model={model} area={area} perim={perim} spiceprefix=X", rot, 0)
         top, bot = (x, y - 30), (x, y + 30)
         return dict(d1=bot if flip_vertical else top, d0=top if flip_vertical else bot)
 
@@ -93,8 +93,8 @@ def labeled(s, dev, top, gate, bottom, body, gate_side="left", body_side="right"
 def inverter(s, tag, x, y, inp, out, wn=1, wp=2, supply=("vp", "vn")):
     """Flat cells.spice `inv`: PMOS over NMOS, gates and drains joined."""
     vp, vn = supply
-    p = s.mos(f"M{tag}p", "pfet_01v8", x, y, wp, 0.15)
-    n = s.mos(f"M{tag}n", "nfet_01v8", x, y + 120, wn, 0.15)
+    p = s.mos(f"M{tag}p", "pfet_01v8", x, y, wp, 0.25)
+    n = s.mos(f"M{tag}n", "nfet_01v8", x, y + 120, wn, 0.25)
     s.wire(p["D"], n["D"])
     s.wire(p["G"], (x - 40, y), (x - 40, y + 120), n["G"])
     s.wire((x - 40, y + 60), (x - 70, y + 60)); s.lab((x - 70, y + 60), inp, "left")

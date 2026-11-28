@@ -1,0 +1,39 @@
+v {xschem version=3.4.4 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=X1"
+}
+V {}
+S {}
+E {}
+L 4 -100 -80 100 -80 {}
+L 4 100 -80 100 80 {}
+L 4 100 80 -100 80 {}
+L 4 -100 80 -100 -80 {}
+T {sample_cap_4} -40 -105 0 0 0.3 0.3 {}
+T {@name} -40 90 0 0 0.25 0.25 {}
+L 4 -120 -60 -100 -60 {}
+B 5 -122.5 -62.5 -117.5 -57.5 {name=src dir=inout pinnumber=1}
+T {src} -94 -66 0 0 0.2 0.2 {}
+L 4 -120 -40 -100 -40 {}
+B 5 -122.5 -42.5 -117.5 -37.5 {name=sam dir=inout pinnumber=2}
+T {sam} -94 -46 0 0 0.2 0.2 {}
+L 4 -120 -20 -100 -20 {}
+B 5 -122.5 -22.5 -117.5 -17.5 {name=samb dir=inout pinnumber=3}
+T {samb} -94 -26 0 0 0.2 0.2 {}
+L 4 -120 0 -100 0 {}
+B 5 -122.5 -2.5 -117.5 2.5 {name=shr dir=inout pinnumber=4}
+T {shr} -94 -6 0 0 0.2 0.2 {}
+L 4 -120 20 -100 20 {}
+B 5 -122.5 17.5 -117.5 22.5 {name=shrb dir=inout pinnumber=5}
+T {shrb} -94 14 0 0 0.2 0.2 {}
+L 4 -120 40 -100 40 {}
+B 5 -122.5 37.5 -117.5 42.5 {name=vp dir=inout pinnumber=6}
+T {vp} -94 34 0 0 0.2 0.2 {}
+L 4 -120 60 -100 60 {}
+B 5 -122.5 57.5 -117.5 62.5 {name=vn dir=inout pinnumber=7}
+T {vn} -94 54 0 0 0.2 0.2 {}
+L 4 100 -60 120 -60 {}
+B 5 117.5 -62.5 122.5 -57.5 {name=bus dir=inout pinnumber=8}
+T {bus} 94 -66 0 1 0.2 0.2 {}

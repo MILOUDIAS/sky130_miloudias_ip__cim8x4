@@ -1,6 +1,38 @@
-# SKY130 charge-domain analog in-memory compute macro
+# SKY130 charge-domain analog in-memory compute macro (`sky130_miloudias_ip__cim8x4`)
 
-This is a schematic-level prototype of the 8-row × 4-column Chipalooza proposal. It stores 32 writable weight bits and resolves four unsigned dot-product thresholds on each evaluation. The analog source is an editable ngspice hierarchy. The four-column netlist and the synthesizable SystemVerilog controller are included.
+Complete mixed-signal SkyWater SKY130A implementation (transistor schematic, RTL, hardened digital controller, full custom analog layout, and integrated top-level GDS/LEF) of the 8-row × 4-column Chipalooza Challenge #4 macro. It stores 32 writable weight bits and resolves four unsigned dot-product thresholds on each 4 µs evaluation.
+
+![Full integrated sky130_miloudias_ip__cim8x4 macro layout](docs/layout/cim8x4_top.png)
+
+## Key sign-off highlights
+
+| Metric | Target / Spec | Verified Result |
+| --- | --- | --- |
+| Macro footprint (`sky130_miloudias_ip__cim8x4`) | 240 × 240 µm ceiling | **230.00 × 239.10 µm** (`54,993 µm²`) |
+| Analog array (`acim_array`, 8×4, 520 MIM caps) | 0 DRC / LVS clean | **204.00 × 191.50 µm** — 0 Magic DRC, 0 KLayout DRC, Netgen LVS MATCH |
+| Digital controller (`acim_ctrl`, LibreLane v3) | 0 DRC / LVS / STA clean | **230.00 × 43.00 µm** — 0 DRC, 0 LVS, 0 antenna, +295.6 ns setup, +0.113 ns hold |
+| Top-level sign-off (`gds/sky130_miloudias_ip__cim8x4.gds`) | 0 DRC / LVS MATCH | **0 Magic `drc(full)`, 0 KLayout `sky130A_mr.drc`, Netgen LVS MATCH** (36 ports) |
+| Post-layout PEX (`acim_column`, 2,624 caps) | 16/16 midpoints, 8/8 weights | **16/16 PASS, 8/8 retained** at TT 1.80 V, SS 1.62 V/−40 °C, FF 1.98 V/110 °C |
+| Post-layout PEX (`acim_array`, 9,628 caps) | 40/40 decisions, 32/32 weights | **40/40 PASS, 32/32 retained** at TT 1.80 V (**5.50 µW**, 22.0 pJ/eval) & SS 1.62 V (**4.42 µW**) |
+| Analog idle power (FF / 1.98 V / 110 °C) | ≤ 20 µW max (2 µW typ) | **42.94 nW** (884× reduction via L=0.25 µm digital gates; 3.39 nW typ) |
+| VEXT off-state leakage (3.3 V line, 110 °C) | ≤ 1.0 nA | **0.0873 nA** worst-case (FS 1.9 V / 110 °C) |
+| Supply operating range | 1.62–1.98 V (±10%) | **100% PASS** (48/48 cold & hot boundaries, 16/16 cold 0.20-step guard) |
+
+## Layout tool benchmark (`gdsfactory` vs `glayout`)
+
+Both `gdsfactory` (9.40.2 + `sky130` 1.0.0) and `glayout` (0.2.0) were evaluated head-to-head on the clocked differential comparator (`compare`) under identical Magic DRC, KLayout DRC, Netgen LVS, and PEX criteria:
+
+| Criterion | `gdsfactory` 9.40.2 (`layout/bench_gdsfactory/compare_gf.py`) | `glayout` 0.2.0 (`layout/bench_glayout/compare_gl.py`) |
+| --- | --- | --- |
+| Comparator area | **25.56 × 26.09 µm (666.9 µm²)** with ABBA common-centroid | 54.50 × 36.19 µm (1,972.4 µm², 3.0× larger, no ABBA) |
+| Magic `drc(full)` | **0** | 24 (after stripping invalid layer `(64, 44)`) |
+| KLayout `sky130A_mr.drc` | **0** | 28 (incl. 16 `via.1a_b` inside `glayout.via_stack`) |
+| Netgen LVS | **MATCH** | MISMATCH |
+| Magic PEX offset (TT/SS/FF) | **< 2 mV** (51 parasitic caps) | N/A (LVS mismatch) |
+| SKY130A primitives supported | **10 / 10** (LVT, 5 V HV, MIM, high-poly R, diodes) | 3 / 10 (no `lvtn`, `hvi`, `rpm`, `areaid.diode`) |
+| Selected tool | **Winner — used for full array & top macro** | Rejected for SKY130A mixed-signal tapeout |
+
+Renders: [gdsfactory comparator](docs/layout/compare_gf.png) · [glayout comparator](docs/layout/compare_gl.png) · [8×4 analog array](docs/layout/acim_array.png) · [Full top macro](docs/layout/cim8x4_top.png).
 
 ## Run it
 
@@ -14,6 +46,10 @@ make replay
 make characterize
 make vext
 make vext-leak
+make power
+make wide-supply
+make schematics
+make layout-all   # builds cells, column, 8x4 array, LibreLane acim_ctrl, top macro, and runs PEX
 ```
 
 `make test` exercises ideal arithmetic and the host protocol, including count mode, the ERR self-check and the external-reference (VEXT) mode. `make spice` checks the complete transistor array against directed patterns. `make replay` records the actual RTL control transitions for eight row writes, three evaluations and one count-mode sequence, then uses these transitions to drive the four-column SPICE array. This is one-way trace replay. SPICE decisions are checked against the independent host arithmetic. CSVs, generated stimuli and simulator logs appear in `build/`.

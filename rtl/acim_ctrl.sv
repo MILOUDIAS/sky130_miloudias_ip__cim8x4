@@ -25,6 +25,8 @@ module acim_ctrl (
     (* ASYNC_REG = "TRUE" *) logic [1:0] reset_pipe, req_pipe;
     logic tag;
     logic [2:0] row_q, t_q, step_q;
+    logic [7:0] wr_mask_q;
+    logic sample_arm_q, wr_arm_q;
     logic [11:0] remaining;
     logic [3:0] result_q, prev_q;
     logic counting, read_count;
@@ -45,16 +47,22 @@ module acim_ctrl (
         else req_pipe <= {req_pipe[0],req_i};
     end
 
-    // The separate falling-edge flops create a half-cycle gap after sampling.
+    // Negedge-armed 3-term gating makes sample_o and wr_o glitch-free across arbitrary CTS skew:
+    // at posedge entry, *_arm_q is 0 (blocks rising state vs falling !clk_i race);
+    // at negedge exit, (state == ...) is 0 (blocks falling *_arm_q vs rising !clk_i race).
     // VGATE follows SHARE, so the external reference never meets the bus reset.
-    assign sample_o = (state == SAMPLE) && !clk_i;
+    assign sample_o = (state == SAMPLE) && sample_arm_q && !clk_i;
     assign compare_o = (state == COMPARE);
-    assign wr_o = ((state == WRITE_ROW) && !clk_i) ? (8'b1 << row_q) : 8'b0;
+    assign wr_o = ((state == WRITE_ROW) && wr_arm_q && !clk_i) ? wr_mask_q : 8'b0;
     always_ff @(negedge clk_i or negedge run_n) begin
         if (!run_n) begin
+            sample_arm_q <= 1'b0;
+            wr_arm_q <= 1'b0;
             share_o <= 1'b0;
             vgate_o <= 1'b0;
         end else begin
+            sample_arm_q <= (state == SAMPLE);
+            wr_arm_q <= (state == WRITE_ROW);
             share_o <= (state == SHARE) || (state == COMPARE);
             vgate_o <= vsel_o && ((state == SHARE) || (state == COMPARE));
         end
@@ -66,7 +74,7 @@ module acim_ctrl (
     always_ff @(posedge clk_i or negedge run_n) begin
         if (!run_n) begin
             state <= IDLE;
-            ack_o <= 0; err_o <= 0; tag <= 0; row_q <= 0; t_q <= 0; step_q <= 0; remaining <= 0;
+            ack_o <= 0; err_o <= 0; tag <= 0; row_q <= 0; t_q <= 0; step_q <= 0; wr_mask_q <= 0; remaining <= 0;
             x_o <= 0; data_o <= 0; fine_o <= 0; coarse_o <= 0; vsel_o <= 0;
             y_o <= 0; result_q <= 0; prev_q <= 0; rdo_o <= 0;
             counting <= 0; read_count <= 0;
@@ -80,7 +88,7 @@ module acim_ctrl (
                     case (cmd_i)
                         3'b000: begin read_count <= 0; state <= READ_ROW; end
                         3'b101: begin read_count <= 1; state <= READ_ROW; end
-                        3'b001: begin data_o <= d_i[3:0]; state <= WRITE_ROW; end
+                        3'b001: begin data_o <= d_i[3:0]; wr_mask_q <= (8'b1 << row_i); state <= WRITE_ROW; end
                         3'b010, 3'b011: begin
                             x_o <= d_i;
                             coarse_o <= thermometer(t_i);

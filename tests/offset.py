@@ -43,8 +43,14 @@ def trip_sweep(pdk, simulator, work, corner, vdd, temp, seed):
     deck.extend([".end",""])
     path = work/"offset.sp"
     path.write_text("\n".join(deck))
+    spinit = pdk.parent / "spinit"
+    ng_cmd = [simulator, "-b", str(path)]
+    if spinit.is_file():
+        (work / ".spiceinit").write_text(spinit.read_text())
+    else:
+        ng_cmd.insert(1, "-n")
     with (work/"ngspice.log").open("w") as log:
-        subprocess.run([simulator, "-n", "-b", str(path)], stdout=log, stderr=subprocess.STDOUT, check=True, cwd=work)
+        subprocess.run(ng_cmd, stdout=log, stderr=subprocess.STDOUT, check=True, cwd=work)
     log = (work/"ngspice.log").read_text()
     measured = {key:float(value) for key,value in re.findall(r"^([ylr]_\d+)\s*=\s*([-+.\deE]+)",log,re.M)}
     groups = {}
