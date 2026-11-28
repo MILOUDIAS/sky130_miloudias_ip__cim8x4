@@ -54,7 +54,7 @@ make layout-all   # builds cells, column, 8x4 array, LibreLane acim_ctrl, top ma
 
 `make test` exercises ideal arithmetic and the host protocol, including count mode, the ERR self-check and the external-reference (VEXT) mode. `make spice` checks the complete transistor array against directed patterns. `make replay` records the actual RTL control transitions for eight row writes, three evaluations and one count-mode sequence, then uses these transitions to drive the four-column SPICE array. This is one-way trace replay. SPICE decisions are checked against the independent host arithmetic. CSVs, generated stimuli and simulator logs appear in `build/`.
 
-[Editable draw.io architecture diagram](docs/ACIM_Architecture.drawio) · [Rendered architecture](docs/ACIM_Architecture.svg) · [Cold-switch comparison](docs/cold_switch_comparison.csv)
+[Detailed mixed-signal architecture (draw.io)](docs/ACIM_Architecture_Detailed.drawio) · [Detailed architecture SVG](docs/ACIM_Architecture_Detailed.svg) · [Simplified draw.io](docs/ACIM_Architecture.drawio) · [Cold-switch comparison](docs/cold_switch_comparison.csv)
 
 To reproduce the proposal's cold-corner switch comparison (about 20 to 47.8 mV), run `make cold-ab` with the PDK and simulator settings above. This runs both switch variants and writes the two node-voltage measurements, the output, and the normalized margin to `build/cold_ab/cold_switch_comparison.csv`. The unmodified design sources stay in place.
 

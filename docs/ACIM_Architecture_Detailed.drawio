@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="sky130_miloudias_ip__cim8x4 Architecture" id="cim8x4-arch">
+    <mxGraphModel dx="1820" dy="1265" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1265" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n11" value="sky130_miloudias_ip__cim8x4 — Detailed Mixed-Signal Architecture" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#0f2e2b;">
+          <mxGeometry as="geometry" x="30.0" y="12.0" width="873.0" height="30.8" />
+        </mxCell>
+        <mxCell id="n12" value="Chipalooza Challenge #4  |  SkyWater SKY130A  |  8×4 Charge-Domain Compute-in-Memory Macro  |  230.0 × 239.1 µm  |  VDD = 1.8 V (±10%: 1.62–1.98 V), VDDA = 3.3 V" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontStyle=0;fontColor=#45635f;">
+          <mxGeometry as="geometry" x="30.0" y="44.6" width="1137.9" height="16.0" />
+        </mxCell>
+        <mxCell id="n13" value="&lt;b&gt;Sign-Off: 0 Magic DRC · 0 KLayout DRC · Netgen LVS MATCH&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.7px;color:#2a5a52'&gt;45/45 PEX PVT + 16/16 MC PASS  |  5.50 µW Burst  |  42.9 nW Hot Idle&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#10443c;fillColor=#e8f5f1;strokeColor=#1f6a5e;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1305.0" y="14.0" width="485.0" height="46.0" />
+        </mxCell>
+        <mxCell id="n14" value="&lt;b&gt;External SoC / Chipalooza Harness Digital Inputs (North Edge, 22 pins on met2)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;color:#355575'&gt;CLK (0.5–1 MHz)  |  RESET_N  |  REQ  |  CMD[2:0] (Read / Write / Eval / Burst 4096× / Count / ReadCnt)  |  D[7:0] (X or WDI[3:0])  |  ROW[2:0]  |  T[2:0]  |  FRAC[1:0] (½, ¼, ¾, VEXT)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#1a3d61;fillColor=#f0f5f9;strokeColor=#2c5d8f;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30.0" y="74.0" width="1145.0" height="44.0" />
+        </mxCell>
+        <mxCell id="n15" value="&lt;b&gt;External Digital Status Outputs (North Edge, 10 pins on met2)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.5px;color:#d7f0eb'&gt;Y[3:0] (Latched Decisions)   |   RDO[3:0] (Row / Count Readback)   |   ACK   |   ERR (Monotonicity Flag)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#ffffff;fillColor=#16584e;strokeColor=#16584e;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1195.0" y="74.0" width="595.0" height="44.0" />
+        </mxCell>
+        <mxCell id="n16" value="&lt;b&gt;Hardened Digital Controller — acim_ctrl  (LibreLane v3 · sky130_fd_sc_hd · 230.0 × 43.0 µm)&lt;/b&gt; — &lt;span style='font-size:10.0px'&gt;895 stdcells · 0 DRC / 0 LVS / 0 Antenna · +295.6 ns setup / +0.113 ns hold (9 STA corners)&lt;/span&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=27;rounded=1;arcSize=6;fillColor=#1e4b7a;swimlaneFillColor=#eef4fa;strokeColor=#2c5d8f;strokeWidth=2.0;fontColor=#ffffff;fontFamily=Arial;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30.0" y="146.0" width="1760.0" height="146.0" />
+        </mxCell>
+        <mxCell id="n17" value="&lt;b&gt;Async Reset &amp;amp; 2-FF&lt;br/&gt;REQ Synchronizer&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.2px;color:#3b5369'&gt;reset_pipe[1:0] (sync release)&lt;br/&gt;req_pipe[1:0] (toggle CDC)&lt;br/&gt;REQ → ACK: 7 / 35 / 16,387 clks&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#1e4b7a;fillColor=#ffffff;strokeColor=#2c5d8f;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48.0" y="184.0" width="250.0" height="84.0" />
+        </mxCell>
+        <mxCell id="n18" value="&lt;b&gt;7-State One-Hot FSM &amp;amp; Burst/Count Engine&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.9px;color:#3b5369'&gt;IDLE → READ / WRITE / SAMPLE → SHARE → COMPARE → LATCH&lt;br/&gt;• Burst: 12-bit counter (4,096 frames alternating X and ~X)&lt;br/&gt;• Count: sweeps T=0..7, accumulates count_q[0..3], sets ERR&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#1e4b7a;fillColor=#ffffff;strokeColor=#2c5d8f;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="334.0" y="184.0" width="366.0" height="84.0" />
+        </mxCell>
+        <mxCell id="n19" value="&lt;b&gt;Glitch-Free Negedge-Armed Phase Gating&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.8px;color:#3b5369'&gt;sample_o = (SAMPLE) &amp;amp;&amp;amp; sample_arm_q &amp;amp;&amp;amp; !clk_i&lt;br/&gt;wr_o[7:0] = (WRITE &amp;amp;&amp;amp; wr_arm_q &amp;amp;&amp;amp; !clk_i) ? wr_mask_q : 0&lt;br/&gt;share_o, vgate_o (negedge-reg, non-overlap) | compare_o&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#1e4b7a;fillColor=#ffffff;strokeColor=#2c5d8f;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="736.0" y="184.0" width="344.0" height="84.0" />
+        </mxCell>
+        <mxCell id="n20" value="&lt;b&gt;Payload, Threshold &amp;amp; Row Decoders&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.9px;color:#3b5369'&gt;• x_o[7:0], data_o[3:0], wr_mask_q[7:0] (1-hot)&lt;br/&gt;• coarse_o[6:0] thermometer (j &amp;lt; T)&lt;br/&gt;• fine_o[3:0]: 0011 (½), 0001 (¼), 0111 (¾)&lt;br/&gt;• vsel_o = (FRAC == 11)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#1e4b7a;fillColor=#ffffff;strokeColor=#2c5d8f;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1116.0" y="184.0" width="298.0" height="84.0" />
+        </mxCell>
+        <mxCell id="n21" value="&lt;b&gt;Result Capture, 32:4 Readback Mux&lt;br/&gt;&amp;amp; Monotonicity Checker&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.9px;color:#3b5369'&gt;• Captures cmp_i[3:0] → y_o[3:0] &amp;amp; count_q[0..3]&lt;br/&gt;• Muxes stored_i[31:0] or count_q → rdo_o[3:0]&lt;br/&gt;• Flags non-thermometer transition → sticky err_o&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#1e4b7a;fillColor=#ffffff;strokeColor=#2c5d8f;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1450.0" y="184.0" width="322.0" height="84.0" />
+        </mxCell>
+        <mxCell id="n22" value="CLK, RESET_N, REQ" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="173.0" y="118.0" />
+            <mxPoint as="targetPoint" x="173.0" y="184.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n23" value="CMD[2:0]" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="517.0" y="118.0" />
+            <mxPoint as="targetPoint" x="517.0" y="184.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n24" value="D[7:0], ROW[2:0], T[2:0], FRAC[1:0]" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1110.0" y="118.0" />
+            <mxPoint as="targetPoint" x="1265.0" y="184.0" />
+            <Array as="points">
+              <mxPoint x="1110.0" y="132.0" />
+              <mxPoint x="1265.0" y="132.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n25" value="Y[3:0], RDO[3:0], ACK, ERR" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#16584e;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#16584e;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1610.0" y="184.0" />
+            <mxPoint as="targetPoint" x="1610.0" y="118.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n26" value="" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="298.0" y="226.0" />
+            <mxPoint as="targetPoint" x="334.0" y="226.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n27" value="" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="700.0" y="226.0" />
+            <mxPoint as="targetPoint" x="736.0" y="226.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n28" value="" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1080.0" y="226.0" />
+            <mxPoint as="targetPoint" x="1116.0" y="226.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n29" value="count_q / step_q / state / row_q" style="endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.3;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="520.0" y="268.0" />
+            <mxPoint as="targetPoint" x="1535.0" y="268.0" />
+            <Array as="points">
+              <mxPoint x="520.0" y="281.0" />
+              <mxPoint x="1535.0" y="281.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n30" value="&lt;b&gt;Custom 8×4 Charge-Domain Analog Array — acim_array  (gdsfactory 9.x · 204.0 × 191.5 µm · 1,465 devices · 520 MIM caps)&lt;/b&gt; — &lt;span style='font-size:9.5px'&gt;2D S-R-R-S / R-S-S-R Quads · met3 VSS Shield · 4-Sided Dummy&lt;/span&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=27;rounded=1;arcSize=6;fillColor=#155248;swimlaneFillColor=#eef7f5;strokeColor=#1f6a5e;strokeWidth=2.0;fontColor=#ffffff;fontFamily=Arial;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30.0" y="382.0" width="1325.0" height="496.0" />
+        </mxCell>
+        <mxCell id="n31" value="&lt;b&gt;Shared Left&lt;br/&gt;Periphery&lt;br/&gt;(Under Shield)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.3px;color:#234d46'&gt;&lt;br/&gt;10 × L=0.25 µm&lt;br/&gt;Inverters:&lt;br/&gt;• Xi_sam → samb&lt;br/&gt;• Xi_shr → shrb&lt;br/&gt;• Xi_wr0..7&lt;br/&gt;  → wr0b..7b&lt;br/&gt;&lt;br/&gt;Horizontal met1&lt;br/&gt;Row Buses:&lt;br/&gt;• x0..7&lt;br/&gt;• wr0..7, wr0b..7b&lt;br/&gt;• coarse0..6&lt;br/&gt;• fine0..3&lt;br/&gt;• sam/b, shr/b&lt;br/&gt;&lt;br/&gt;(Zero extra height:&lt;br/&gt;tucked inside left&lt;br/&gt;6 µm dummy col)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#d6eee9;strokeColor=#1f6a5e;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48.0" y="424.0" width="150.0" height="436.0" />
+        </mxCell>
+        <mxCell id="n32" value="&lt;b&gt;Column 0 Detailed Datapath  (48.0 µm pitch · 128 active 5×5 µm MIM caps)&lt;/b&gt; — &lt;span style='font-size:9.5px'&gt;V_sum = VDD·(4+k)/16   vs   V_ref = VDD·(4+T+f)/16&lt;/span&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=24;rounded=1;arcSize=6;fillColor=#257a6c;swimlaneFillColor=#ffffff;strokeColor=#1f6a5e;strokeWidth=1.8;fontColor=#ffffff;fontFamily=Arial;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="218.0" y="424.0" width="810.0" height="436.0" />
+        </mxCell>
+        <mxCell id="n33" value="&lt;b&gt;Rows 0–6: 7 × cim_cell (Full Unit)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.1px;color:#244741'&gt;• Static TG Weight Latch (W[r,0])&lt;br/&gt;  buffered Q[r,0] → stored_i (L=0.25 µm)&lt;br/&gt;• AND2 (X[r] · Q[r,0], L=0.25 µm)&lt;br/&gt;• tg (sam) + LVT tg_share (shr)&lt;br/&gt;• 4 × (5×5 µm) MIM Cap (~200 fF)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#f3faf8;strokeColor=#1f6a5e;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="234.0" y="462.0" width="234.0" height="116.0" />
+        </mxCell>
+        <mxCell id="n34" value="&lt;b&gt;Row 7: Quarter-Split Unit&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.9px;color:#244741'&gt;weight_and (W[7,0]·X[7]) driving&lt;br/&gt;4 × sample_cap_1 (1× 5×5 µm MIM each)&lt;br/&gt;Matches fine reference parasitics 1:1&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#f3faf8;strokeColor=#1f6a5e;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="234.0" y="586.0" width="234.0" height="66.0" />
+        </mxCell>
+        <mxCell id="n35" value="&lt;b&gt;Sum Ballast&lt;br/&gt;&amp;amp; Bus Clear&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#1f4740'&gt;&lt;br/&gt;4 × VDD Full Units&lt;br/&gt;(16 MIM caps)&lt;br/&gt;&lt;br/&gt;4 × VSS Full Units&lt;br/&gt;(16 MIM caps)&lt;br/&gt;&lt;br/&gt;Xclear_sum (tg)&lt;br/&gt;Resets sum → VSS&lt;br/&gt;during SAMPLE&lt;br/&gt;&lt;br/&gt;Sets 0.25–0.75·VDD&lt;br/&gt;common-mode range&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#d6eee9;strokeColor=#1f6a5e;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="486.0" y="462.0" width="152.0" height="190.0" />
+        </mxCell>
+        <mxCell id="n36" value="&lt;b&gt;Matched Reference Replica Bank&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#295263'&gt;• 7 × Coarse Units (coarse[0..6])&lt;br/&gt;  4 × (5×5 µm) MIM each (~200 fF)&lt;br/&gt;• 4 × Fine Quarters (fine[0..3])&lt;br/&gt;  1 × (5×5 µm) MIM each (~50 fF)&lt;br/&gt;  (0011=½, 0001=¼, 0111=¾ step)&lt;br/&gt;• Identical tg (sam) + LVT tg_share&lt;br/&gt;  switches as compute rows&lt;br/&gt;• 2D centroid-interleaved with sum&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#1c4e63;fillColor=#f4f8fc;strokeColor=#2c6b82;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="234.0" y="676.0" width="234.0" height="170.0" />
+        </mxCell>
+        <mxCell id="n37" value="&lt;b&gt;Ref Ballast&lt;br/&gt;&amp;amp; Bus Clear&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#295263'&gt;&lt;br/&gt;4 × VDD Full Units&lt;br/&gt;(16 MIM caps)&lt;br/&gt;&lt;br/&gt;4 × VSS Full Units&lt;br/&gt;(16 MIM caps)&lt;br/&gt;&lt;br/&gt;Xclear_ref (tg)&lt;br/&gt;Resets ref → VSS&lt;br/&gt;during SAMPLE&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#1c4e63;fillColor=#e3f0f5;strokeColor=#2c6b82;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="486.0" y="676.0" width="152.0" height="170.0" />
+        </mxCell>
+        <mxCell id="n38" value="&lt;b&gt;Xvx_sum (Dummy)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.7px;color:#6e3a10'&gt;5 V NMOS (W=4/L=0.5)&lt;br/&gt;G=S=VSS (always off)&lt;br/&gt;Matches junction load&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontColor=#9a470c;fillColor=#fae2cc;strokeColor=#b85d19;strokeWidth=1.3;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="666.0" y="470.0" width="128.0" height="70.0" />
+        </mxCell>
+        <mxCell id="n39" value="&lt;b&gt;Xvx_ref (Active)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.7px;color:#6e3a10'&gt;5 V NMOS (W=4/L=0.5)&lt;br/&gt;Gate: vg_h (3.3 V)&lt;br/&gt;Passes 0–1.45 V VEXT&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontColor=#9a470c;fillColor=#fae2cc;strokeColor=#b85d19;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="666.0" y="756.0" width="128.0" height="74.0" />
+        </mxCell>
+        <mxCell id="n40" value="&lt;b&gt;Clocked Comparator&lt;br/&gt;(compare)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#224a43'&gt;• ABBA Common-Centroid&lt;br/&gt;  LVT Diff Pair (W=6, L=0.35)&lt;br/&gt;• LVT Tail (W=2, L=0.35)&lt;br/&gt;• Cross-Coupled Regen Latch&lt;br/&gt;• 2×2 µm MIM Loads&lt;br/&gt;  (Xolcap / Xorcap)&lt;br/&gt;• Output Buffer + Dummy Inv&lt;br/&gt;• Outside capm (zero stress)&lt;br/&gt;• &amp;lt; 2 mV PEX offset&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#0e4239;fillColor=#edf7f4;strokeColor=#125247;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="826.0" y="550.0" width="186.0" height="202.0" />
+        </mxCell>
+        <mxCell id="n41" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#1a6b5c;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#1a6b5c;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="468.0" y="520.0" />
+            <mxPoint as="targetPoint" x="486.0" y="520.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n42" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#1a6b5c;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#1a6b5c;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="468.0" y="618.0" />
+            <mxPoint as="targetPoint" x="486.0" y="618.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n43" value="sum  VDD·(4+k)/16" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#1a6b5c;strokeWidth=2.4;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#1a6b5c;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="638.0" y="578.0" />
+            <mxPoint as="targetPoint" x="826.0" y="578.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n44" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.5;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;dashed=1;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="730.0" y="540.0" />
+            <mxPoint as="targetPoint" x="730.0" y="578.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n45" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#2c6b82;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c6b82;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="468.0" y="760.0" />
+            <mxPoint as="targetPoint" x="486.0" y="760.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n46" value="ref  VDD·(4+T+f)/16" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c6b82;strokeWidth=2.4;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c6b82;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="638.0" y="720.0" />
+            <mxPoint as="targetPoint" x="826.0" y="720.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n47" value="" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="730.0" y="756.0" />
+            <mxPoint as="targetPoint" x="730.0" y="720.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n48" value="&lt;b&gt;Column 1&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#2a544d'&gt;&lt;br/&gt;Identical&lt;br/&gt;48 µm tile:&lt;br/&gt;&lt;br/&gt;• 8 weight&lt;br/&gt;  latches&lt;br/&gt;  W[0..7,1]&lt;br/&gt;&lt;br/&gt;• 128 active&lt;br/&gt;  MIM caps&lt;br/&gt;  (2D quad)&lt;br/&gt;&lt;br/&gt;• Matched&lt;br/&gt;  ref bank&lt;br/&gt;&lt;br/&gt;• Xvx_sum&lt;br/&gt;  &amp;amp; Xvx_ref&lt;br/&gt;&lt;br/&gt;• ABBA&lt;br/&gt;  compare&lt;br/&gt;  → y1&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#f7fbfa;strokeColor=#1f6a5e;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1052.0" y="424.0" width="88.0" height="436.0" />
+        </mxCell>
+        <mxCell id="n49" value="&lt;b&gt;Column 2&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#2a544d'&gt;&lt;br/&gt;Identical&lt;br/&gt;48 µm tile:&lt;br/&gt;&lt;br/&gt;• 8 weight&lt;br/&gt;  latches&lt;br/&gt;  W[0..7,2]&lt;br/&gt;&lt;br/&gt;• 128 active&lt;br/&gt;  MIM caps&lt;br/&gt;  (2D quad)&lt;br/&gt;&lt;br/&gt;• Matched&lt;br/&gt;  ref bank&lt;br/&gt;&lt;br/&gt;• Xvx_sum&lt;br/&gt;  &amp;amp; Xvx_ref&lt;br/&gt;&lt;br/&gt;• ABBA&lt;br/&gt;  compare&lt;br/&gt;  → y2&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#f7fbfa;strokeColor=#1f6a5e;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1150.0" y="424.0" width="88.0" height="436.0" />
+        </mxCell>
+        <mxCell id="n50" value="&lt;b&gt;Column 3&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#2a544d'&gt;&lt;br/&gt;Identical&lt;br/&gt;48 µm tile:&lt;br/&gt;&lt;br/&gt;• 8 weight&lt;br/&gt;  latches&lt;br/&gt;  W[0..7,3]&lt;br/&gt;&lt;br/&gt;• 128 active&lt;br/&gt;  MIM caps&lt;br/&gt;  (2D quad)&lt;br/&gt;&lt;br/&gt;• Matched&lt;br/&gt;  ref bank&lt;br/&gt;&lt;br/&gt;• Xvx_sum&lt;br/&gt;  &amp;amp; Xvx_ref&lt;br/&gt;&lt;br/&gt;• ABBA&lt;br/&gt;  compare&lt;br/&gt;  → y3&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#f7fbfa;strokeColor=#1f6a5e;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1248.0" y="424.0" width="88.0" height="436.0" />
+        </mxCell>
+        <mxCell id="n51" value="&lt;b&gt;Isolated 3.3 V HV VEXT Path&lt;/b&gt; — &lt;span style='font-size:9.3px'&gt;FRAC=11 Test · Off-Leak 0.087 nA&lt;/span&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=27;rounded=1;arcSize=6;fillColor=#9a470c;swimlaneFillColor=#fdf4ec;strokeColor=#b85d19;strokeWidth=2.0;fontColor=#ffffff;fontFamily=Arial;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1378.0" y="382.0" width="412.0" height="496.0" />
+        </mxCell>
+        <mxCell id="n52" value="&lt;b&gt;Xls_vsel (ls_hv)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#6b3b14'&gt;1.8 V → 3.3 V shifter&lt;br/&gt;5 V cross-coupled pair&lt;br/&gt;vsel → vsel_h / vsel_hb&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#9a470c;fillColor=#ffffff;strokeColor=#b85d19;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1400.0" y="426.0" width="174.0" height="88.0" />
+        </mxCell>
+        <mxCell id="n53" value="&lt;b&gt;Xls_vg (ls_hv)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.0px;color:#6b3b14'&gt;1.8 V → 3.3 V shifter&lt;br/&gt;5 V cross-coupled pair&lt;br/&gt;vg → vg_h (to Xvx_ref)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#9a470c;fillColor=#ffffff;strokeColor=#b85d19;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1594.0" y="426.0" width="174.0" height="88.0" />
+        </mxCell>
+        <mxCell id="n54" value="&lt;b&gt;VEXT Shared Line (Pad)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.1px;color:#783e11'&gt;0–VDD test (3.3 V idle)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#9a470c;fillColor=#fff0df;strokeColor=#b85d19;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1400.0" y="536.0" width="174.0" height="48.0" />
+        </mxCell>
+        <mxCell id="n55" value="&lt;b&gt;VDDA = 3.3 V Supply&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:9.1px;color:#783e11'&gt;Isolated HVI N-wells&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#9a470c;fillColor=#fff0df;strokeColor=#b85d19;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1594.0" y="536.0" width="174.0" height="48.0" />
+        </mxCell>
+        <mxCell id="n56" value="&lt;b&gt;Xvext_in — Pad Isolation &amp;amp; Thin-Oxide Clamps&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=24;rounded=1;arcSize=6;fillColor=#c76922;swimlaneFillColor=#ffffff;strokeColor=#b85d19;strokeWidth=1.6;fontColor=#ffffff;fontFamily=Arial;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1400.0" y="606.0" width="368.0" height="162.0" />
+        </mxCell>
+        <mxCell id="n57" value="&lt;b&gt;5 V TG Switch&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.6px;color:#633610'&gt;W=10, L=0.5&lt;br/&gt;PMOS bulk&lt;br/&gt;at VDDA=3.3V&lt;br/&gt;(no fwd bias)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontColor=#9a470c;fillColor=#fae2cc;strokeColor=#b85d19;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1414.0" y="642.0" width="108.0" height="112.0" />
+        </mxCell>
+        <mxCell id="n58" value="&lt;b&gt;Series R&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.6px;color:#633610'&gt;res_high_po&lt;br/&gt;_1p41 (L=4)&lt;br/&gt;~5.7 kΩ&lt;br/&gt;0 Magic rpm.1&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontColor=#9a470c;fillColor=#f9efe6;strokeColor=#b85d19;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1536.0" y="642.0" width="100.0" height="112.0" />
+        </mxCell>
+        <mxCell id="n59" value="&lt;b&gt;1.8 V Clamps&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.6px;color:#234d46'&gt;2×2 µm 05v5&lt;br/&gt;pd2nw → VDD&lt;br/&gt;pw2nd → VSS&lt;br/&gt;V(vxi) ≤ 2.4V&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontColor=#155248;fillColor=#f0f7f5;strokeColor=#1f6a5e;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1650.0" y="642.0" width="104.0" height="112.0" />
+        </mxCell>
+        <mxCell id="n60" value="" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1522.0" y="698.0" />
+            <mxPoint as="targetPoint" x="1536.0" y="698.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n61" value="" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1636.0" y="698.0" />
+            <mxPoint as="targetPoint" x="1650.0" y="698.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n62" value="vext" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1468.0" y="584.0" />
+            <mxPoint as="targetPoint" x="1468.0" y="642.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n63" value="vsel_h/hb" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1400.0" y="470.0" />
+            <mxPoint as="targetPoint" x="1414.0" y="698.0" />
+            <Array as="points">
+              <mxPoint x="1388.0" y="470.0" />
+              <mxPoint x="1388.0" y="698.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n64" value="&lt;b&gt;Shared VEXT Analog Bus (vxi + vg_h)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.9px;color:#6b3b14'&gt;Drives Col 0..3 Xvx_ref in SHARE / COMPARE&lt;br/&gt;Worst on-path R_on = 8.03 kΩ (τ ≈ 27 ns)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#9a470c;fillColor=#fff6ec;strokeColor=#b85d19;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1400.0" y="794.0" width="368.0" height="62.0" />
+        </mxCell>
+        <mxCell id="n65" value="vxi" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1702.0" y="754.0" />
+            <mxPoint as="targetPoint" x="1702.0" y="794.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n66" value="vg_h" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.6;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1768.0" y="470.0" />
+            <mxPoint as="targetPoint" x="1768.0" y="825.0" />
+            <Array as="points">
+              <mxPoint x="1780.0" y="470.0" />
+              <mxPoint x="1780.0" y="825.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n67" value="vxi, vg_h (3.3 V gate) → Col 0..3 Xvx_ref" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1400.0" y="825.0" />
+            <mxPoint as="targetPoint" x="794.0" y="804.0" />
+            <Array as="points">
+              <mxPoint x="1362.0" y="825.0" />
+              <mxPoint x="1362.0" y="844.0" />
+              <mxPoint x="794.0" y="844.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n68" value="sam, shr, wr[7:0], x[7:0], coarse[6:0], fine[3:0]  (29 nets → left channel)" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="870.0" y="292.0" />
+            <mxPoint as="targetPoint" x="123.0" y="424.0" />
+            <Array as="points">
+              <mxPoint x="870.0" y="307.0" />
+              <mxPoint x="123.0" y="307.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n69" value="data_o[3:0] (d0..3)" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1190.0" y="292.0" />
+            <mxPoint as="targetPoint" x="350.0" y="462.0" />
+            <Array as="points">
+              <mxPoint x="1190.0" y="325.0" />
+              <mxPoint x="350.0" y="325.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n70" value="stored_i[31:0] (q0..31 weight readback)" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#6c4899;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#6c4899;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="282.0" y="462.0" />
+            <mxPoint as="targetPoint" x="1515.0" y="292.0" />
+            <Array as="points">
+              <mxPoint x="282.0" y="345.0" />
+              <mxPoint x="1515.0" y="345.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n71" value="cmp_i[3:0] (y0..3 decisions)" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#16584e;strokeWidth=2.2;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#16584e;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1012.0" y="650.0" />
+            <mxPoint as="targetPoint" x="1615.0" y="292.0" />
+            <Array as="points">
+              <mxPoint x="1036.0" y="650.0" />
+              <mxPoint x="1036.0" y="364.0" />
+              <mxPoint x="1615.0" y="364.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n72" value="ev (compare_o)" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="945.0" y="292.0" />
+            <mxPoint as="targetPoint" x="945.0" y="550.0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n73" value="vsel_o" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1355.0" y="292.0" />
+            <mxPoint as="targetPoint" x="1487.0" y="426.0" />
+            <Array as="points">
+              <mxPoint x="1355.0" y="325.0" />
+              <mxPoint x="1487.0" y="325.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n74" value="vgate_o" style="endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=1.8;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1385.0" y="292.0" />
+            <mxPoint as="targetPoint" x="1681.0" y="426.0" />
+            <Array as="points">
+              <mxPoint x="1385.0" y="307.0" />
+              <mxPoint x="1681.0" y="307.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n75" value="&lt;b&gt;4-Phase Charge-Domain Evaluation Timing  (4 µs / eval @ 1 MHz · Non-Overlapping Phases)&lt;/b&gt; — &lt;span style='font-size:9.6px'&gt;7 clks Eval · 35 clks Count · 16,387 clks Burst&lt;/span&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=27;rounded=1;arcSize=6;fillColor=#2f414f;swimlaneFillColor=#f6f7f9;strokeColor=#4b5d6b;strokeWidth=1.8;fontColor=#ffffff;fontFamily=Arial;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30.0" y="898.0" width="925.0" height="342.0" />
+        </mxCell>
+        <mxCell id="n76" value="SAMPLE  (0–1 T)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#253847;">
+          <mxGeometry as="geometry" x="227.0" y="939.9" width="93.9" height="14.1" />
+        </mxCell>
+        <mxCell id="n77" value="SHARE  (1–2 T)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#253847;">
+          <mxGeometry as="geometry" x="408.2" y="939.9" width="87.7" height="14.1" />
+        </mxCell>
+        <mxCell id="n78" value="COMPARE  (2–3 T)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#253847;">
+          <mxGeometry as="geometry" x="579.9" y="939.9" width="100.2" height="14.1" />
+        </mxCell>
+        <mxCell id="n79" value="LATCH  (3–4 T)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#253847;">
+          <mxGeometry as="geometry" x="764.2" y="939.9" width="87.7" height="14.1" />
+        </mxCell>
+        <mxCell id="n80" value="CLK (1 MHz)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Courier New;fontSize=10;fontStyle=1;fontColor=#1f3240;">
+          <mxGeometry as="geometry" x="106.8" y="971.0" width="68.2" height="14.0" />
+        </mxCell>
+        <mxCell id="n81" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#4a5c6a;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#4a5c6a;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="185.0" y="966.0" />
+            <mxPoint as="targetPoint" x="923.7" y="966.0" />
+            <Array as="points">
+              <mxPoint x="271.0" y="966.0" />
+              <mxPoint x="274.0" y="988.0" />
+              <mxPoint x="360.0" y="988.0" />
+              <mxPoint x="363.0" y="966.0" />
+              <mxPoint x="449.0" y="966.0" />
+              <mxPoint x="452.0" y="988.0" />
+              <mxPoint x="538.0" y="988.0" />
+              <mxPoint x="541.0" y="966.0" />
+              <mxPoint x="627.0" y="966.0" />
+              <mxPoint x="630.0" y="988.0" />
+              <mxPoint x="716.0" y="988.0" />
+              <mxPoint x="719.0" y="966.0" />
+              <mxPoint x="805.0" y="966.0" />
+              <mxPoint x="808.0" y="988.0" />
+              <mxPoint x="894.0" y="988.0" />
+              <mxPoint x="897.0" y="966.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n82" value="sam (sample)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Courier New;fontSize=10;fontStyle=1;fontColor=#1f3240;">
+          <mxGeometry as="geometry" x="100.6" y="1009.0" width="74.4" height="14.0" />
+        </mxCell>
+        <mxCell id="n83" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#2c5d8f;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c5d8f;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="185.0" y="1026.0" />
+            <mxPoint as="targetPoint" x="923.7" y="1026.0" />
+            <Array as="points">
+              <mxPoint x="271.0" y="1026.0" />
+              <mxPoint x="274.0" y="1004.0" />
+              <mxPoint x="360.0" y="1004.0" />
+              <mxPoint x="363.0" y="1026.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n84" value="shr (share)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Courier New;fontSize=10;fontStyle=1;fontColor=#1f3240;">
+          <mxGeometry as="geometry" x="106.8" y="1049.0" width="68.2" height="14.0" />
+        </mxCell>
+        <mxCell id="n85" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#1a6b5c;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#1a6b5c;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="185.0" y="1066.0" />
+            <mxPoint as="targetPoint" x="923.7" y="1066.0" />
+            <Array as="points">
+              <mxPoint x="449.0" y="1066.0" />
+              <mxPoint x="452.0" y="1044.0" />
+              <mxPoint x="805.0" y="1044.0" />
+              <mxPoint x="808.0" y="1066.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n86" value="vg_h (VEXT)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Courier New;fontSize=10;fontStyle=1;fontColor=#1f3240;">
+          <mxGeometry as="geometry" x="106.8" y="1087.0" width="68.2" height="14.0" />
+        </mxCell>
+        <mxCell id="n87" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#b85d19;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b85d19;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="185.0" y="1104.0" />
+            <mxPoint as="targetPoint" x="923.7" y="1104.0" />
+            <Array as="points">
+              <mxPoint x="449.0" y="1104.0" />
+              <mxPoint x="452.0" y="1082.0" />
+              <mxPoint x="805.0" y="1082.0" />
+              <mxPoint x="808.0" y="1104.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n88" value="ev (compare)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Courier New;fontSize=10;fontStyle=1;fontColor=#1f3240;">
+          <mxGeometry as="geometry" x="100.6" y="1125.0" width="74.4" height="14.0" />
+        </mxCell>
+        <mxCell id="n89" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#b53c3c;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#b53c3c;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="185.0" y="1142.0" />
+            <mxPoint as="targetPoint" x="923.7" y="1142.0" />
+            <Array as="points">
+              <mxPoint x="538.0" y="1142.0" />
+              <mxPoint x="541.0" y="1120.0" />
+              <mxPoint x="716.0" y="1120.0" />
+              <mxPoint x="719.0" y="1142.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n90" value="0.5 T" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontStyle=1;fontColor=#8a6208;">
+          <mxGeometry as="geometry" x="387.5" y="1024.4" width="40.0" height="12.0" />
+        </mxCell>
+        <mxCell id="n91" value="dead-time" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontStyle=0;fontColor=#8a6208;">
+          <mxGeometry as="geometry" x="384.3" y="1036.7" width="46.3" height="11.6" />
+        </mxCell>
+        <mxCell id="n92" value="sum / ref" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Courier New;fontSize=10;fontStyle=1;fontColor=#1f3240;">
+          <mxGeometry as="geometry" x="119.2" y="1168.0" width="55.8" height="14.0" />
+        </mxCell>
+        <mxCell id="n93" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#1a6b5c;strokeWidth=2.1;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#1a6b5c;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="185.0" y="1190.0" />
+            <mxPoint as="targetPoint" x="923.7" y="1168.0" />
+            <Array as="points">
+              <mxPoint x="452.0" y="1190.0" />
+              <mxPoint x="473.4" y="1158.0" />
+              <mxPoint x="808.0" y="1158.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n94" value="" style="endArrow=none;endFill=1;startArrow=none;startFill=1;strokeColor=#2c6b82;strokeWidth=2.0;rounded=0;html=1;fontFamily=Arial;fontSize=10;fontColor=#2c6b82;dashed=1;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="185.0" y="1190.0" />
+            <mxPoint as="targetPoint" x="923.7" y="1180.0" />
+            <Array as="points">
+              <mxPoint x="452.0" y="1190.0" />
+              <mxPoint x="473.4" y="1174.0" />
+              <mxPoint x="808.0" y="1174.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n95" value="Reset → VSS" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontStyle=0;fontColor=#4a5c6a;">
+          <mxGeometry as="geometry" x="288.8" y="1177.3" width="59.3" height="12.2" />
+        </mxCell>
+        <mxCell id="n96" value="V_sum (k &amp;gt; T)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontStyle=1;fontColor=#1a6b5c;">
+          <mxGeometry as="geometry" x="594.9" y="1145.3" width="70.1" height="12.2" />
+        </mxCell>
+        <mxCell id="n97" value="V_ref (T + f)" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontStyle=1;fontColor=#2c6b82;">
+          <mxGeometry as="geometry" x="594.9" y="1178.3" width="70.1" height="12.2" />
+        </mxCell>
+        <mxCell id="n98" value="▲ Capture Y[3:0] at 3T" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontStyle=1;fontColor=#b53c3c;">
+          <mxGeometry as="geometry" x="587.3" y="1203.0" width="122.8" height="12.6" />
+        </mxCell>
+        <mxCell id="n99" value="▲ Publish Y &amp;amp; ACK at 4T" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontStyle=1;fontColor=#423470;">
+          <mxGeometry as="geometry" x="765.1" y="1203.0" width="128.3" height="12.6" />
+        </mxCell>
+        <mxCell id="n100" value="&lt;b&gt;Physical Floorplan &amp;amp; Sign-Off Summary — sky130_miloudias_ip__cim8x4&lt;/b&gt; — &lt;span style='font-size:9.6px'&gt;230.0 × 239.1 µm (≤ 240 × 240 µm Ceiling)&lt;/span&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=27;rounded=1;arcSize=6;fillColor=#423470;swimlaneFillColor=#f5f4fa;strokeColor=#5a4b8c;strokeWidth=1.8;fontColor=#ffffff;fontFamily=Arial;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="975.0" y="898.0" width="815.0" height="342.0" />
+        </mxCell>
+        <mxCell id="n101" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#111111;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1018.0" y="940.0" width="262.0" height="274.0" />
+        </mxCell>
+        <mxCell id="n102" value="&lt;b&gt;acim_ctrl (230 × 43 µm)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.2px;color:#2c5d8f'&gt;32 North pins · met1–met5&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=9;fontColor=#1e4b7a;fillColor=#d7e8f7;strokeColor=#2c5d8f;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1020.0" y="942.0" width="258.0" height="48.0" />
+        </mxCell>
+        <mxCell id="n103" value="72-net top staircase channel (met1/2/3)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=7;fontColor=#423470;fillColor=#ece8f7;strokeColor=#6c4899;strokeWidth=1.0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1020.0" y="992.0" width="258.0" height="15.0" />
+        </mxCell>
+        <mxCell id="n104" value="&lt;b&gt;30&lt;br/&gt;L&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=7;fontColor=#1e4b7a;fillColor=#e4eff9;strokeColor=#2c5d8f;strokeWidth=1.0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1020.0" y="1009.0" width="20.0" height="174.0" />
+        </mxCell>
+        <mxCell id="n105" value="&lt;b&gt;6&lt;br/&gt;R&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=7;fontColor=#9a470c;fillColor=#fae8d7;strokeColor=#b85d19;strokeWidth=1.0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1264.0" y="1009.0" width="14.0" height="174.0" />
+        </mxCell>
+        <mxCell id="n106" value="&lt;b&gt;4 × acim_column (204 × 146 µm)&lt;br/&gt;512 MIM caps · 2D S-R-R-S / R-S-S-R&lt;br/&gt;Solid met3 VSS Shield + Dummy Ring&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.1px;color:#1d594f'&gt;Zero digital routing over active MIM!&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontColor=#155248;fillColor=#d8f0ea;strokeColor=#1f6a5e;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1042.0" y="1009.0" width="220.0" height="128.0" />
+        </mxCell>
+        <mxCell id="n107" value="&lt;b&gt;4 × ABBA compare + 8 × nvx (Non-MIM)&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontColor=#0e4239;fillColor=#ebf7f4;strokeColor=#125247;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1042.0" y="1139.0" width="220.0" height="32.0" />
+        </mxCell>
+        <mxCell id="n108" value="&lt;b&gt;VDDA 3.3V HV Strip&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:7.9px;color:#6b3b14'&gt;Xls_vsel · Xvext_in · Xls_vg&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontColor=#9a470c;fillColor=#fae2cc;strokeColor=#b85d19;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1076.0" y="1173.0" width="152.0" height="34.0" />
+        </mxCell>
+        <mxCell id="n109" value="◀────── 230.00 µm (≤ 240 µm) ──────▶" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontStyle=1;fontColor=#333333;">
+          <mxGeometry as="geometry" x="1051.9" y="1219.3" width="194.2" height="12.2" />
+        </mxCell>
+        <mxCell id="n110" value="◀──── 239.10 µm (≤ 240 µm) ────▶" vertex="1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=8;fontStyle=1;fontColor=#333333;rotation=-90;">
+          <mxGeometry as="geometry" x="917.7" y="1068.3" width="172.6" height="12.2" />
+        </mxCell>
+        <mxCell id="n111" value="&lt;b&gt;Physical Verification (Top Macro)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.8px;color:#2a3d3b'&gt;0 Magic drc(full) · 0 KLayout sky130A_mr.drc · Netgen LVS MATCH&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#e6f5f0;strokeColor=#1f6a5e;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1302.0" y="940.0" width="468.0" height="41.0" />
+        </mxCell>
+        <mxCell id="n112" value="&lt;b&gt;Layout Tool Benchmark Winner&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.8px;color:#2a3d3b'&gt;gdsfactory 9.40.2 (667 µm², 0/0 DRC, MATCH) vs glayout (3× area, 24/28 DRC)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#1e4b7a;fillColor=#eef4fa;strokeColor=#2c5d8f;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1302.0" y="987.0" width="468.0" height="41.0" />
+        </mxCell>
+        <mxCell id="n113" value="&lt;b&gt;Post-Layout PEX PVT (45 Corners)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.8px;color:#2a3d3b'&gt;acim_column (2,624 caps): 45/45 PASS (720/720 midpoints), min 0.464 step&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#e6f5f0;strokeColor=#1f6a5e;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1302.0" y="1034.0" width="468.0" height="41.0" />
+        </mxCell>
+        <mxCell id="n114" value="&lt;b&gt;Post-Layout PEX Mismatch (16 MC)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.8px;color:#2a3d3b'&gt;Seeds 101–108 at TT 1.80 V &amp;amp; SS 1.62 V/−40 °C: 16/16 PASS (min 0.456 step)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#155248;fillColor=#e6f5f0;strokeColor=#1f6a5e;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1302.0" y="1081.0" width="468.0" height="41.0" />
+        </mxCell>
+        <mxCell id="n115" value="&lt;b&gt;Full 8×4 Array PEX (9,628 Caps)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.8px;color:#2a3d3b'&gt;5/5 corners (tt/ss/ff/sf/fs, VEXT=3.3 V): 200/200 PASS · 5.50 µW TT (22 pJ)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#1e4b7a;fillColor=#edf2fb;strokeColor=#2c5d8f;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1302.0" y="1128.0" width="468.0" height="41.0" />
+        </mxCell>
+        <mxCell id="n116" value="&lt;b&gt;Power &amp;amp; VEXT Off-Leakage&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:8.8px;color:#2a3d3b'&gt;Idle 3.39 nW TT / 42.94 nW FF 110 °C (884× ↓) · VEXT off-leak 0.0873 nA&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=10;fontColor=#9a470c;fillColor=#fdf4ec;strokeColor=#b85d19;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1302.0" y="1175.0" width="468.0" height="41.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
